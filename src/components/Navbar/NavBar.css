@@ -1,0 +1,25 @@
+
+.navbar{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 17px;
+    
+
+}
+.nav-menu{
+    padding: 20px 40px;
+    border-radius: 50px;
+    background: linear-gradient();
+    font-size: 22px;
+    cursor: pointer;
+   display: flex;
+   gap: 20px;
+   font-weight: 400;
+   list-style: none;
+  
+
+}
+.nav-connect:hover{
+ transform:scale(1.05) ;
+}

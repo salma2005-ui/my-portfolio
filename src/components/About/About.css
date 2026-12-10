@@ -1,0 +1,30 @@
+.about{
+     display: flex;
+     align-items: center;
+     flex-direction: column;
+       gap: 40px;
+     width: 70%;
+     height: 40vh;
+     margin: 40px;
+    
+
+}
+.about-title{
+    position: relative;
+}
+.about-title img{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+    width:100px;
+
+}
+.about-skill hr{
+    outline: none;
+    border: none;
+    width: 50%;
+    height: 8px;
+     background: linear-gradient(270deg,#df8908 10%,#8415ff 100%);
+     border-radius: 10px;
+}
