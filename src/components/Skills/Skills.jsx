@@ -12,7 +12,7 @@ const skills = [
 
 const Skills = () => {
   return (
-    <main className="skills-page">
+    <main className="skills-page" id="skills">
       <section className="skills-hero">
         <div>
           <p className="skills-eyebrow">My toolkit</p>

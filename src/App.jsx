@@ -12,6 +12,7 @@ const Portfolio = () => (
     <NavBar />
     <Hero />
     <About />
+    <Skills />
     <Projects />
     <Contact />
   </main>

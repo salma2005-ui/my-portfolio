@@ -68,7 +68,7 @@ const NavBar = () => {
         <a href="#home" onClick={(event) => scrollToSection(event, 'home')}>Home</a>
         <a href="#about" onClick={(event) => scrollToSection(event, 'about')}>About</a>
         <a href="#projects" onClick={(event) => scrollToSection(event, 'projects')}>Projects</a>
-        <a href="/skills" onClick={(event) => { event.preventDefault(); setMenuOpen(false); navigate('/skills') }}>Skills</a>
+        <a href="/skills" onClick={(event) => { event.preventDefault(); scrollToSection(event, 'skills') }}>Skills</a>
         <a href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>Contact</a>
       </nav>
 
