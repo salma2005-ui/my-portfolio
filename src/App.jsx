@@ -4,22 +4,23 @@ import Hero from './components/Hero/Hero'
 import About from './components/About/About'
 import Projects from './components/projects/Projects'
 import Contact from './components/Contact/Contact'
+import Skills from './components/Skills/Skills'
 import ProjectPage from './components/projects/ProjectPage'
 
-const Page = ({ children }) => (
+const Portfolio = () => (
   <main>
     <NavBar />
-    {children}
+    <Hero />
+    <About />
+    <Projects />
+    <Contact />
   </main>
 )
 
 const App = () => (
   <Routes>
-    <Route path="/" element={<Page><Hero /></Page>} />
-    <Route path="/home" element={<Navigate to="/" replace />} />
-    <Route path="/about" element={<Page><About /></Page>} />
-    <Route path="/projects" element={<Page><Projects /></Page>} />
-    <Route path="/contact" element={<Page><Contact /></Page>} />
+    <Route path="/" element={<Portfolio />} />
+    <Route path="/skills" element={<><NavBar /><Skills /></>} />
     <Route path="/projects/:projectId" element={<ProjectPage />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>
