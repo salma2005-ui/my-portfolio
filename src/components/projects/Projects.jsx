@@ -25,6 +25,7 @@ const Projects = () => {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       className="portfolio-section"
+      id="projects"
     >
       <h2 className="section-title">My latest <span>work</span></h2>
 

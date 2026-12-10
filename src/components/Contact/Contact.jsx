@@ -2,105 +2,76 @@ import { useState } from 'react';
 import './Contact.css'; 
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('');
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value
-    }));
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form Submitted:', formData);
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setIsSubmitted(false), 5000);
+  const openEmail = (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${formData.name}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    setStatus('Opening your email app…');
+    window.location.href = `mailto:salma.abdelhares.2005@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('salma.abdelhares.2005@gmail.com');
+      setStatus('Email address copied');
+    } catch {
+      setStatus('Email: salma.abdelhares.2005@gmail.com');
+    }
   };
 
   return (
     <section id="contact" className="contact-section">
+      <div className="contact-heading">
+        <span>Get in touch</span>
+        <h2>Have a project in mind?</h2>
+        <p>Tell me what you want to build. I'll get back to you as soon as possible.</p>
+      </div>
+
       <div className="contact-container">
-        
-        {/* الجانب الأيسر: معلومات الاتصال الخاصة بكِ */}
-        <div className="contact-info">
-          <h2>Let's Connect</h2>
-          <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
-          
-          <div className="info-links">
-            {/* تم وضع إيميلك وتعديله ليبدأ بـ mailto ليفتح برنامج الإيميل فورًا عند الضغط عليه */}
-            <a href="mailto:salma.abdelhares.2005@gmail.com" className="info-item">
-              <span className="icon">✉</span> salma.abdelhares.2005@gmail.com
-            </a>
-            
-            {/* تم وضع رابط حساب الـ LinkedIn الخاص بكِ الموضح في الصورة */}
-            <a href="https://linkedin.com/in/salma-saad-939aa0358" target="_blank" rel="noopener noreferrer" className="info-item">
-              <span className="icon">💼</span> LinkedIn Profile
-            </a>
+        <aside className="contact-info">
+          <div>
+            <span className="contact-label">Email</span>
+            <a href="mailto:salma.abdelhares.2005@gmail.com">salma.abdelhares.2005@gmail.com</a>
           </div>
-        </div>
+          <div>
+            <span className="contact-label">Location</span>
+            <p>Assiut, Egypt</p>
+          </div>
+          <div>
+            <span className="contact-label">Social</span>
+            <a href="https://linkedin.com/in/salma-saad-939aa0358" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+          <button className="copy-email" type="button" onClick={copyEmail}>Copy email</button>
+          {status && <p className="contact-status" role="status">{status}</p>}
+        </aside>
 
-        {/* الجانب الأيمن: نموذج المراسلة */}
-        <div className="contact-form-wrapper">
-          {isSubmitted ? (
-            <div className="success-message">
-              <h3>Thank you!</h3>
-              <p>Your message has been sent successfully. I'll get back to you soon.</p>
+        <form className="contact-form" onSubmit={openEmail}>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Your name" required />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="form-group">
-                <label htmlFor="name">Your Name</label>
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name" 
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="John Doe" 
-                  required 
-                />
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="email">Your Email</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  name="email" 
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="example@mail.com" 
-                  required 
-                />
-              </div>
-              
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea 
-                  id="message" 
-                  name="message" 
-                  rows="5" 
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Hi, let's work together!" 
-                  required
-                ></textarea>
-              </div>
-              
-              <button type="submit" className="submit-btn">Send Message</button>
-            </form>
-          )}
-        </div>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" required />
+            </div>
+          </div>
 
+          <div className="form-group">
+            <label htmlFor="message">Message</label>
+            <textarea id="message" name="message" rows="6" value={formData.message} onChange={handleChange} placeholder="Tell me about your project..." required />
+          </div>
+
+          <button type="submit" className="submit-btn">Send message <span>↗</span></button>
+        </form>
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ const Hero = () => {
     whileInView={{opacity:1,y:0}}
     viewport={{once:true}}
 
-     className='hero'>
+     className='hero' id='home'>
         <div></div>
    <h1><span>Im Salma Saad </span>,Frontend developer </h1>
    <p> Im frontend and BIS student at Assiut University. Based in the heart of Upper Egypt, I bridge the gap between business
