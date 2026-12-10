@@ -45,3 +45,16 @@
 .resume:hover{
     border-color: #8415ff;
 }
+
+.hero-connect,
+.resume {
+  font: inherit;
+  color: #fff;
+  border: 0;
+}
+
+.hero-connect:focus-visible,
+.resume:focus-visible {
+  outline: 3px solid rgba(236, 72, 153, 0.55);
+  outline-offset: 3px;
+}

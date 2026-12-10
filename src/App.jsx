@@ -6,6 +6,7 @@ import Projects from './components/projects/Projects'
 import Contact from './components/Contact/Contact'
 import Skills from './components/Skills/Skills'
 import ProjectPage from './components/projects/ProjectPage'
+import Resume from './components/Resume/Resume'
 
 const Portfolio = () => (
   <main>
@@ -23,6 +24,7 @@ const App = () => (
     <Route path="/" element={<Portfolio />} />
     <Route path="/skills" element={<><NavBar /><Skills /></>} />
     <Route path="/projects/:projectId" element={<ProjectPage />} />
+    <Route path="/resume" element={<Resume />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>
 )

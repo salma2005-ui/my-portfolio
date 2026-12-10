@@ -1,6 +1,17 @@
 import './Hero.css'
 import {motion} from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+
 const Hero = () => {
+  const navigate = useNavigate()
+
+  const goToContact = () => {
+    navigate('/#contact')
+    window.setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 100)
+  }
+
   return (
      <motion.div
      initial={{opacity:0,y:100}}
@@ -15,10 +26,8 @@ const Hero = () => {
                logic and creative interfaces. I specialize in building responsive,
                user-centric web applications that don't just look good, but drive real business value</p>
              <div className='section2'>
-              <div className='hero-connect'>Connect with me</div>
-              <div className='resume'>my resume</div>
-
-
+              <button type="button" className='hero-connect' onClick={goToContact}>Connect with me</button>
+              <button type="button" className='resume' onClick={() => navigate('/resume')}>My résumé</button>
 </div>
     
     </motion.div>
