@@ -1,21 +1,27 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
 import NavBar from './components/Navbar/NavBar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
 import Projects from './components/projects/Projects'
 import Contact from './components/Contact/Contact'
-const App = () => {
-  return (
-    <div>
-       <NavBar/>
-       <Hero/>
-       <About/>
-       <Projects/>
-       <Contact/>
+import ProjectPage from './components/projects/ProjectPage'
 
+const Portfolio = () => (
+  <main>
+    <NavBar />
+    <Hero />
+    <About />
+    <Projects />
+    <Contact />
+  </main>
+)
 
-
-    </div>
-  )
-}
+const App = () => (
+  <Routes>
+    <Route path="/" element={<Portfolio />} />
+    <Route path="/projects/:projectId" element={<ProjectPage />} />
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Routes>
+)
 
 export default App
