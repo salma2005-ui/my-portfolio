@@ -7,6 +7,7 @@ import platform from '../../assets/platform.jpeg'
 import education from '../../assets/education.jpeg'
 import carrent from '../../assets/carrent.jpeg'
 import './ProjectPage.css'
+import NavBar from '../Navbar/NavBar'
 
 const projects = {
   'project-1': { title: 'Beauty Store', category: 'E-commerce', image: beauty, accent: '#ec4899' },
@@ -74,7 +75,8 @@ const ProjectPage = () => {
 
   return (
     <main className="project-page" style={{ '--project-accent': project.accent }}>
-      <header className="project-page-header"><Link className="back-link" to="/">← Back to portfolio</Link><div><span>{project.category}</span><h1>{project.title}</h1></div></header>
+      <NavBar />
+      <header className="project-page-header"><Link className="back-link" to="/projects">← Back to projects</Link><div><span>{project.category}</span><h1>{project.title}</h1></div></header>
       <div className="demo-browser"><div className="browser-bar"><i /><i /><i /><span>{project.title.toLowerCase().replaceAll(' ', '-')}.demo</span></div>{renderDemo()}</div>
     </main>
   )
