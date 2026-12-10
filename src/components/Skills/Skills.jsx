@@ -16,7 +16,7 @@ const Skills = () => {
       <section className="skills-hero">
         <div>
           <p className="skills-eyebrow">My toolkit</p>
-          <h1>Skills &amp; technologies</h1>
+          <h1>My Skills</h1>
           <p className="skills-intro">
             I build accessible, responsive, and polished digital experiences using modern front-end technologies.
           </p>
